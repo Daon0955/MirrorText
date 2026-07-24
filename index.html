@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MirrorText</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <button class="brand" data-route="home" aria-label="MirrorText 홈">
+          <span class="brand-mark">M</span>
+          <span>MirrorText</span>
+        </button>
+        <nav class="nav" aria-label="주요 메뉴">
+          <button data-route="app">작업실</button>
+          <button data-route="archive">보관함</button>
+          <button data-route="settings">AI 설정</button>
+          <button data-route="charge">요금/토큰</button>
+        </nav>
+        <div class="account-bar">
+          <span id="userBadge" class="user-badge">게스트</span>
+          <button id="authButton" data-route="login">로그인</button>
+        </div>
+      </header>
+
+      <main>
+        <section id="home" class="page active">
+          <div class="hero-section">
+            <div class="hero-copy">
+              <span class="product-badge">AI 자기소개서 문체 클로닝</span>
+              <h1>AI 티가 덜 나는 자기소개서 초안을 더 빠르게.</h1>
+              <p>
+                MirrorText는 사용자의 이전 글을 분석해 문장 길이, 어조, 자주 쓰는 표현을 반영합니다.
+                지원 직무와 경험 키워드만 입력하면 내 글에 가까운 초안을 바로 만들 수 있습니다.
+              </p>
+              <div class="hero-actions">
+                <button class="primary large" data-route="app">무료로 시작하기</button>
+                <button class="large" data-route="settings">AI 설정 보기</button>
+              </div>
+              <div class="trust-row">
+                <span>문체 프로필 저장</span>
+                <span>휴먼 지수 표시</span>
+                <span>자소서 보관함</span>
+              </div>
+            </div>
+
+            <div class="product-preview" aria-label="MirrorText 제품 미리보기">
+              <div class="preview-window">
+                <div class="window-bar">
+                  <span></span><span></span><span></span>
+                  <strong>MirrorText Workspace</strong>
+                </div>
+                <div class="preview-grid">
+                  <div class="preview-card">
+                    <small>Style profile</small>
+                    <strong>담백하고 설명적인 어조</strong>
+                    <div class="mini-bars"><i></i><i></i><i></i></div>
+                  </div>
+                  <div class="preview-card accent">
+                    <small>Humanity score</small>
+                    <strong>92%</strong>
+                    <div class="ring"></div>
+                  </div>
+                  <div class="preview-card wide">
+                    <small>Generated draft</small>
+                    <p>프로젝트 과정에서 오류를 기록하고 다시 고치며 성장했습니다...</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="metrics-row">
+            <article><strong>3단계</strong><span>글 입력, 문체 분석, 자소서 생성</span></article>
+            <article><strong>12 토큰</strong><span>초안 1회 생성 예상 비용</span></article>
+            <article><strong>0~100%</strong><span>문체 반영 휴먼 지수</span></article>
+          </div>
+
+          <section class="section-block">
+            <div class="section-heading">
+              <span class="eyebrow">Core workflow</span>
+              <h2>학생과 취준생을 위한 자소서 제작 흐름</h2>
+            </div>
+            <div class="feature-row">
+              <article>
+                <span class="feature-icon">01</span>
+                <strong>내 문체 분석</strong>
+                <p>독후감, 보고서, 일기에서 반복되는 표현과 어미를 문체 프로필로 정리합니다.</p>
+              </article>
+              <article>
+                <span class="feature-icon">02</span>
+                <strong>맞춤 초안 생성</strong>
+                <p>지원 직무와 경험 키워드를 입력하면 문체 프로필을 반영한 초안을 만듭니다.</p>
+              </article>
+              <article>
+                <span class="feature-icon">03</span>
+                <strong>보관하고 수정</strong>
+                <p>생성 결과를 보관함에 저장하고, 필요할 때 다시 불러와 편집합니다.</p>
+              </article>
+            </div>
+          </section>
+        </section>
+
+        <section id="app" class="page">
+          <div class="app-layout">
+            <aside class="sidebar-panel">
+              <div>
+                <p class="eyebrow">Workspace</p>
+                <h2>작업실</h2>
+              </div>
+              <div class="side-stat"><span>보유 토큰</span><strong id="tokenCount">0</strong></div>
+              <div class="side-stat"><span>AI 엔진</span><strong id="engineBadge">기본 제공 AI</strong></div>
+              <button class="primary" data-route="charge">토큰 충전</button>
+            </aside>
+
+            <div class="workspace-main">
+              <div class="workspace-title">
+                <div>
+                  <p class="eyebrow">Create essay</p>
+                  <h2>문체 분석부터 자소서 초안까지</h2>
+                </div>
+                <button data-route="archive">저장 목록 보기</button>
+              </div>
+
+              <div class="mirror-workbench">
+                <form id="styleForm" class="panel source-panel">
+                  <div class="panel-heading">
+                    <span class="step-tag">1</span>
+                    <h3>과거 작성 글 입력</h3>
+                  </div>
+                  <label for="sourceText">문체 학습용 이전 글</label>
+                  <textarea id="sourceText" minlength="100" placeholder="독후감, 보고서, 일기처럼 평소에 직접 쓴 글을 붙여넣으세요. 이 칸은 문체 학습에만 사용됩니다."></textarea>
+                  <button class="primary" type="submit">문체 분석하기</button>
+                </form>
+
+                <aside class="panel lens-panel">
+                  <div class="panel-heading">
+                    <span class="step-tag">2</span>
+                    <h3>분석된 문체 프로필</h3>
+                  </div>
+                  <div id="profileSummary" class="profile-summary">아직 분석된 문체 프로필이 없습니다.</div>
+                </aside>
+              </div>
+
+              <form id="essayForm" class="panel generator">
+                <div class="panel-heading">
+                  <span class="step-tag">3</span>
+                  <h3>생성 조건</h3>
+                </div>
+                <div class="field-row">
+                  <label>지원 직무<input id="roleInput" type="text" placeholder="프론트엔드 개발자" /></label>
+                  <label>회사/학교명<input id="companyInput" type="text" placeholder="지원 회사 또는 학교" /></label>
+                </div>
+                <label>기존 자소서 초안<textarea id="existingEssayInput" class="rewrite-textarea" placeholder="이미 써둔 자소서가 있다면 여기에 붙여넣으세요. 없으면 키워드를 바탕으로 새 초안을 생성합니다."></textarea></label>
+                <label>핵심 경험 키워드<input id="keywordInput" type="text" placeholder="협업, 오류 해결, 프로젝트 완성, 성장 과정" /></label>
+                <div class="generator-actions">
+                  <button class="primary" type="submit">내 말투로 생성</button>
+                  <div class="engine-box">사용 AI<br /><strong>MirrorText 기본 AI</strong><span>MVP 기본 엔진</span></div>
+                  <div class="cost-box">예상 비용<br /><strong>12 토큰</strong><span>보유 <span id="tokenCostCount">0</span></span></div>
+                </div>
+              </form>
+
+              <section class="panel output-panel">
+                <div class="output-header">
+                  <div>
+                    <span class="step-tag">4</span>
+                    <h3>생성 결과</h3>
+                  </div>
+                  <div class="score-wrap">
+                    <span>휴먼 지수 <strong id="humanScore">0%</strong></span>
+                    <div class="score-bar"><span id="humanScoreBar"></span></div>
+                  </div>
+                </div>
+                <textarea id="essayOutput" placeholder="생성된 자소서 초안이 여기에 표시됩니다."></textarea>
+                <div class="output-actions">
+                  <button id="saveEssayButton" type="button">보관함 저장</button>
+                  <button id="copyEssayButton" type="button">클립보드 복사</button>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <section id="login" class="page auth-page">
+          <form id="loginForm" class="panel auth-card">
+            <p class="eyebrow">Account</p>
+            <h2>로그인</h2>
+            <label>이메일<input id="loginEmail" type="email" required placeholder="you@example.com" /></label>
+            <label>비밀번호<input id="loginPassword" type="password" required placeholder="비밀번호" /></label>
+            <button class="primary" type="submit">로그인</button>
+            <button type="button" data-route="signup">회원 가입으로 이동</button>
+          </form>
+        </section>
+
+        <section id="signup" class="page auth-page">
+          <form id="signupForm" class="panel auth-card">
+            <p class="eyebrow">New account</p>
+            <h2>회원 가입</h2>
+            <label>닉네임<input id="signupName" type="text" required placeholder="닉네임" /></label>
+            <label>이메일<input id="signupEmail" type="email" required placeholder="you@example.com" /></label>
+            <label>비밀번호<input id="signupPassword" type="password" required minlength="6" placeholder="6자 이상" /></label>
+            <button class="primary" type="submit">가입하고 시작하기</button>
+            <button type="button" data-route="login">로그인으로 이동</button>
+          </form>
+        </section>
+
+        <section id="settings" class="page">
+          <form id="settingsForm" class="panel settings-card">
+            <p class="eyebrow">AI settings</p>
+            <h2>MVP 기본 AI</h2>
+            <p class="settings-note">최소 기능 제품에서는 MirrorText 기본 AI만 제공합니다. 사용자는 별도 API 키를 입력하지 않고 토큰으로 문체 분석과 자소서 생성을 사용할 수 있습니다.</p>
+            <div class="choice-grid single-choice">
+              <div class="choice-card">
+                <span><strong>MirrorText 기본 AI</strong><small>문체 분석, 자소서 재작성, 휴먼 지수 계산에 사용됩니다.</small></span>
+              </div>
+            </div>
+            <button class="primary" type="submit">확인</button>
+          </form>
+        </section>
+
+        <section id="charge" class="page">
+          <div class="pricing-wrap">
+            <div class="section-heading">
+              <p class="eyebrow">Pricing</p>
+              <h2>필요한 만큼 토큰을 충전하세요</h2>
+              <p>상업용 버전에서는 결제 연동이 들어갈 영역입니다. 현재 MVP에서는 데모 토큰이 충전됩니다.</p>
+            </div>
+            <div class="pricing-grid">
+              <article class="pricing-card"><span>Starter</span><strong>50 토큰</strong><p>가볍게 테스트하기 좋은 구성</p><button data-charge="50">50 토큰 충전</button></article>
+              <article class="pricing-card featured"><span>Pro</span><strong>150 토큰</strong><p>자소서를 여러 번 다듬는 사용자용</p><button class="primary" data-charge="150">150 토큰 충전</button></article>
+              <article class="pricing-card"><span>Team</span><strong>500 토큰</strong><p>포트폴리오와 여러 지원서를 준비할 때</p><button data-charge="500">500 토큰 충전</button></article>
+            </div>
+            <p class="current-token">현재 보유 토큰: <strong id="chargeTokenCount">0</strong></p>
+          </div>
+        </section>
+
+        <section id="archive" class="page">
+          <div class="panel archive-card">
+            <div class="archive-header">
+              <div>
+                <p class="eyebrow">Archive</p>
+                <h2>마이페이지 / 보관함</h2>
+              </div>
+              <button id="clearArchiveButton" type="button">전체 삭제</button>
+            </div>
+            <div id="archiveList" class="archive-list"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div>
+          <strong>MirrorText</strong>
+          <span>개인 문체 기반 자기소개서 생성 작업실</span>
+        </div>
+        <div class="footer-links">
+          <button data-route="app">작업실</button>
+          <button data-route="settings">AI 설정</button>
+          <button data-route="archive">보관함</button>
+        </div>
+      </footer>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
