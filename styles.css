@@ -1,5 +1,6 @@
 :root {
   color-scheme: light;
+  /* Colors */
   --ink: #101114;
   --ink-soft: #37352f;
   --muted: #6b6f76;
@@ -9,6 +10,8 @@
   --surface: #ffffff;
   --line: #e6e8ec;
   --line-strong: #d8dce3;
+  
+  /* Brand Colors */
   --primary: #0075de;
   --primary-active: #005bab;
   --primary-soft: #eaf4ff;
@@ -16,12 +19,16 @@
   --pink: #ff64c8;
   --green: #16a34a;
   --warning: #dd5b00;
-  --shadow-sm: 0 1px 2px rgba(16, 17, 20, 0.06);
-  --shadow-md: 0 14px 40px rgba(16, 17, 20, 0.08);
-  --shadow-lg: 0 28px 80px rgba(16, 17, 20, 0.12);
+  
+  /* Shadows - 좀 더 부드럽고 깊이감 있게 수정 */
+  --shadow-sm: 0 2px 4px rgba(16, 17, 20, 0.04), 0 1px 2px rgba(16, 17, 20, 0.06);
+  --shadow-md: 0 12px 32px rgba(16, 17, 20, 0.06), 0 4px 12px rgba(16, 17, 20, 0.04);
+  --shadow-lg: 0 24px 64px rgba(16, 17, 20, 0.08), 0 8px 24px rgba(16, 17, 20, 0.06);
+  
+  /* Border Radius */
   --radius-sm: 8px;
-  --radius-md: 14px;
-  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
 }
 
 * {
@@ -35,11 +42,12 @@ html {
 body {
   margin: 0;
   background:
-    radial-gradient(circle at 12% 6%, rgba(0, 117, 222, 0.1), transparent 26%),
-    radial-gradient(circle at 92% 2%, rgba(255, 100, 200, 0.08), transparent 24%),
+    radial-gradient(circle at 12% 6%, rgba(0, 117, 222, 0.08), transparent 30%),
+    radial-gradient(circle at 92% 2%, rgba(255, 100, 200, 0.06), transparent 28%),
     var(--canvas);
   color: var(--ink);
   font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -60,9 +68,9 @@ button {
   font-size: 14px;
   font-weight: 600;
   justify-content: center;
-  min-height: 38px;
-  padding: 8px 15px;
-  transition: background 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+  min-height: 42px; /* 38px -> 42px 상업용 기준 조작부 크기 확대 */
+  padding: 10px 20px; /* 좌우 여백 확보 */
+  transition: all 200ms ease; /* 트랜지션 간소화 및 부드럽게 */
 }
 
 button:hover {
@@ -76,8 +84,9 @@ button:focus-visible,
 input:focus-visible,
 textarea:focus-visible,
 select:focus-visible {
-  outline: 3px solid rgba(0, 117, 222, 0.2);
+  outline: 3px solid rgba(0, 117, 222, 0.25);
   outline-offset: 2px;
+  border-color: var(--primary);
 }
 
 .primary {
@@ -94,40 +103,42 @@ select:focus-visible {
 
 .large {
   font-size: 16px;
-  min-height: 48px;
-  padding-inline: 22px;
+  min-height: 52px; /* 48px -> 52px 클릭 영역 넉넉히 */
+  padding-inline: 28px;
 }
 
 .app-shell {
-  margin: 18px auto 40px;
-  width: min(1200px, calc(100% - 32px));
+  margin: 32px auto 80px; /* 전체 컨테이너 여백 확대 */
+  width: min(1200px, calc(100% - 48px)); /* 모바일 여백 32px -> 48px */
 }
 
 .topbar {
   align-items: center;
-  backdrop-filter: blur(18px);
-  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(24px);
+  background: rgba(255, 255, 255, 0.85);
   border: 1px solid var(--line);
-  border-radius: 18px;
+  border-radius: 20px;
   box-shadow: var(--shadow-sm);
   display: grid;
-  gap: 16px;
+  gap: 24px; /* 16px -> 24px */
   grid-template-columns: auto 1fr auto;
-  padding: 12px;
+  padding: 16px 24px; /* 12px -> 16px 24px 메뉴바 높이감 확보 */
   position: sticky;
-  top: 12px;
+  top: 16px;
   z-index: 10;
 }
 
 .brand {
   border: 0;
-  gap: 10px;
-  padding: 0 8px 0 0;
+  gap: 12px;
+  padding: 0;
+  font-size: 16px;
 }
 
 .brand:hover {
   background: transparent;
   box-shadow: none;
+  transform: none;
 }
 
 .brand-mark {
@@ -136,9 +147,9 @@ select:focus-visible {
   color: #fff;
   display: grid;
   font-weight: 800;
-  height: 38px;
+  height: 40px;
   place-items: center;
-  width: 38px;
+  width: 40px;
 }
 
 .nav,
@@ -150,18 +161,26 @@ select:focus-visible {
   align-items: center;
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px; /* 8px -> 12px 버튼 간격 여유 */
 }
 
 .nav {
   justify-content: center;
+  gap: 8px;
 }
 
 .nav button,
 .footer-links button {
   border-color: transparent;
-  min-height: 34px;
-  padding-inline: 12px;
+  min-height: 38px;
+  padding-inline: 16px;
+  font-weight: 500;
+}
+
+.nav button:hover {
+  background: var(--canvas-soft);
+  border-color: transparent;
+  box-shadow: none;
 }
 
 .account-bar {
@@ -177,14 +196,14 @@ select:focus-visible {
   border-radius: 999px;
   color: var(--primary-active);
   display: inline-flex;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 6px 14px;
 }
 
 .page {
   display: none;
-  padding-top: 28px;
+  padding-top: 40px; /* 28px -> 40px 헤더와 컨텐츠 간격 */
 }
 
 .page.active {
@@ -194,45 +213,47 @@ select:focus-visible {
 .hero-section {
   align-items: center;
   display: grid;
-  gap: 42px;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 0.95fr);
-  padding: 64px 0 36px;
+  gap: 60px; /* 간격도 살짝 줄여서 공간 확보 */
+  grid-template-columns: 1.3fr 1.0fr; /* 👈 왼쪽 텍스트(1.3)를 오른쪽 이미지(0.7)보다 훨씬 넓게 설정 */
+  padding: 80px 0 60px;
 }
 
 .hero-copy h1 {
-  font-size: clamp(46px, 7vw, 78px);
-  letter-spacing: -0.055em;
-  line-height: 0.96;
-  margin: 18px 0 22px;
-  max-width: 780px;
+  /* font-size: clamp(40px, 6vw, 72px);  <-- 기존 코드 삭제 */
+  font-size: clamp(32px, 4vw, 44px); /* 👈 글자 최대 크기를 살짝 줄여 공간 확보 */
+  letter-spacing: -0.04em;
+  line-height: 1.3; /* 👈 줄 간격을 1.1에서 1.3으로 늘려 겹쳐보이지 않게 함 */
+  margin: 24px 0 28px;
+  max-width: 100%;
+  word-break: keep-all;
 }
 
 .hero-copy p {
   color: var(--muted);
-  font-size: 18px;
-  line-height: 1.7;
-  margin: 0 0 26px;
-  max-width: 680px;
+  font-size: 19px;
+  line-height: 1.6;
+  margin: 0 0 40px; /* 버튼과 설명 사이 간격 확보 */
+  max-width: 620px;
 }
 
 .trust-row {
   color: var(--muted);
   font-size: 14px;
-  margin-top: 20px;
+  margin-top: 32px;
 }
 
 .trust-row span {
   align-items: center;
   display: inline-flex;
-  gap: 6px;
+  gap: 8px;
 }
 
 .trust-row span::before {
   background: var(--green);
   border-radius: 50%;
   content: "";
-  height: 7px;
-  width: 7px;
+  height: 8px;
+  width: 8px;
 }
 
 .product-preview {
@@ -245,7 +266,7 @@ select:focus-visible {
   border-radius: 24px;
   box-shadow: var(--shadow-lg);
   overflow: hidden;
-  transform: rotateY(-6deg) rotateX(3deg);
+  transform: rotateY(-4deg) rotateX(2deg); /* 약간 더 정면으로 (왜곡 줄임) */
 }
 
 .window-bar {
@@ -253,36 +274,37 @@ select:focus-visible {
   background: var(--canvas-soft);
   border-bottom: 1px solid var(--line);
   display: flex;
-  gap: 7px;
-  padding: 13px 16px;
+  gap: 8px;
+  padding: 16px 20px;
 }
 
 .window-bar span {
   background: #d1d5db;
   border-radius: 50%;
-  height: 10px;
-  width: 10px;
+  height: 12px;
+  width: 12px;
 }
 
 .window-bar strong {
   color: var(--muted);
   font-size: 13px;
-  margin-left: 8px;
+  font-weight: 500;
+  margin-left: 12px;
 }
 
 .preview-grid {
   display: grid;
-  gap: 14px;
+  gap: 20px; /* 14px -> 20px 내부 요소 간격 숨통 */
   grid-template-columns: 1fr 0.75fr;
-  padding: 20px;
+  padding: 28px; /* 20px -> 28px */
 }
 
 .preview-card {
   background: var(--canvas-soft);
   border: 1px solid var(--line);
   border-radius: 16px;
-  min-height: 150px;
-  padding: 18px;
+  min-height: 160px;
+  padding: 24px; /* 18px -> 24px 내부 여백 확대 */
 }
 
 .preview-card small,
@@ -292,20 +314,25 @@ select:focus-visible {
   display: block;
   font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+  margin-bottom: 12px;
   text-transform: uppercase;
 }
 
 .preview-card strong {
   display: block;
-  font-size: 24px;
+  font-size: 26px;
   letter-spacing: -0.03em;
+  margin-bottom: 8px;
 }
 
 .preview-card.accent {
-  background: #101114;
+  background: var(--ink);
   color: #fff;
+}
+
+.preview-card.accent small {
+  color: var(--faint);
 }
 
 .preview-card.wide {
@@ -316,20 +343,20 @@ select:focus-visible {
 .preview-card p {
   color: var(--muted);
   line-height: 1.6;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
 }
 
 .mini-bars {
   display: grid;
-  gap: 9px;
-  margin-top: 28px;
+  gap: 12px;
+  margin-top: 32px;
 }
 
 .mini-bars i {
   background: linear-gradient(90deg, var(--primary), rgba(0, 117, 222, 0.1));
   border-radius: 999px;
   display: block;
-  height: 10px;
+  height: 12px;
 }
 
 .mini-bars i:nth-child(2) {
@@ -341,13 +368,13 @@ select:focus-visible {
 }
 
 .ring {
-  border: 12px solid rgba(255, 255, 255, 0.16);
+  border: 14px solid rgba(255, 255, 255, 0.12);
   border-left-color: var(--pink);
   border-top-color: var(--primary);
   border-radius: 50%;
-  height: 78px;
+  height: 84px;
   margin-top: 24px;
-  width: 78px;
+  width: 84px;
 }
 
 .metrics-row,
@@ -356,12 +383,12 @@ select:focus-visible {
 .field-row,
 .choice-grid {
   display: grid;
-  gap: 16px;
+  gap: 24px; /* 16px -> 24px 그리드 간격 넉넉하게 */
 }
 
 .metrics-row {
   grid-template-columns: repeat(3, 1fr);
-  margin: 20px 0 54px;
+  margin: 40px 0 80px; /* 위아래 여백 대폭 늘림 */
 }
 
 .metrics-row article,
@@ -376,14 +403,14 @@ select:focus-visible {
 }
 
 .metrics-row article {
-  padding: 22px;
+  padding: 32px 28px; /* 22px -> 32px 상하단에 시원함 제공 */
 }
 
 .metrics-row strong {
   display: block;
-  font-size: 30px;
+  font-size: 36px;
   letter-spacing: -0.04em;
-  margin-bottom: 4px;
+  margin-bottom: 8px;
 }
 
 .metrics-row span,
@@ -400,23 +427,24 @@ small {
 }
 
 .section-block {
-  padding: 22px 0 12px;
+  padding: 40px 0 20px; /* 섹션 사이 공간 확보 */
 }
 
 .section-heading {
-  margin-bottom: 20px;
+  margin-bottom: 40px; /* 헤딩과 본문 사이 간격 확대 */
   max-width: 720px;
 }
 
 h2 {
-  font-size: clamp(30px, 4vw, 44px);
-  letter-spacing: -0.035em;
-  line-height: 1.08;
+  font-size: clamp(28px, 4vw, 38px);
+  letter-spacing: -0.03em;
+  line-height: 1.2;
   margin: 0;
 }
 
 h3 {
   font-size: 20px;
+  font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0;
 }
@@ -426,39 +454,39 @@ h3 {
 }
 
 .feature-row article {
-  padding: 24px;
+  padding: 32px; /* 24px -> 32px */
 }
 
 .feature-icon {
-  background: #101114;
-  border-radius: 10px;
-  color: #fff;
+  background: var(--canvas-soft); /* 너무 강한 검정보다 부드럽게 */
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--primary);
   display: grid;
-  font-size: 13px;
-  font-weight: 800;
-  height: 42px;
-  margin-bottom: 22px;
+  font-size: 16px;
+  height: 52px;
+  margin-bottom: 24px;
   place-items: center;
-  width: 42px;
+  width: 52px;
 }
 
 .feature-row strong {
   display: block;
   font-size: 19px;
-  margin-bottom: 8px;
+  margin-bottom: 12px;
 }
 
 .app-layout {
   align-items: start;
   display: grid;
-  gap: 20px;
-  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 32px; /* 20px -> 32px 레이아웃 분리감 확보 */
+  grid-template-columns: 280px minmax(0, 1fr); /* 사이드바 약간 더 넓게 */
 }
 
 .sidebar-panel {
   display: grid;
-  gap: 14px;
-  padding: 20px;
+  gap: 20px; /* 내부 간격 넓힘 */
+  padding: 24px;
   position: sticky;
   top: 96px;
 }
@@ -468,17 +496,19 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 14px;
   display: grid;
-  gap: 4px;
-  padding: 14px;
+  gap: 6px;
+  padding: 16px;
 }
 
 .side-stat span {
   color: var(--muted);
   font-size: 13px;
+  font-weight: 500;
 }
 
 .side-stat strong {
-  font-size: 22px;
+  font-size: 24px;
+  letter-spacing: -0.02em;
 }
 
 .workspace-main {
@@ -493,30 +523,30 @@ h3 {
   align-items: center;
   display: flex;
   justify-content: space-between;
-  gap: 14px;
+  gap: 20px;
 }
 
 .workspace-title {
-  margin-bottom: 18px;
+  margin-bottom: 24px;
 }
 
 .mirror-workbench {
   display: grid;
-  gap: 16px;
-  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 24px; /* 16px -> 24px 작업 영역 간격 확보 */
+  grid-template-columns: minmax(0, 1.1fr) minmax(360px, 0.9fr);
 }
 
 .panel {
-  padding: 22px;
+  padding: 32px; /* 22px -> 32px 여백 대폭 증가 */
 }
 
 label {
   color: var(--ink-soft);
   display: grid;
   font-size: 14px;
-  font-weight: 650;
-  gap: 8px;
-  margin-bottom: 12px;
+  font-weight: 600;
+  gap: 10px;
+  margin-bottom: 16px; /* 12px -> 16px 폼 요소 간격 */
 }
 
 textarea,
@@ -526,27 +556,29 @@ select {
   border: 1px solid var(--line-strong);
   border-radius: var(--radius-sm);
   color: var(--ink);
-  min-height: 44px;
-  padding: 11px 12px;
+  font-size: 15px; /* 약간 키움 */
+  min-height: 48px; /* 44px -> 48px 클릭하기 쉬운 크기 */
+  padding: 12px 16px;
   width: 100%;
+  transition: border-color 200ms ease, box-shadow 200ms ease;
 }
 
 textarea {
-  line-height: 1.65;
-  min-height: 290px;
+  line-height: 1.6;
+  min-height: 320px; /* 기본 높이 확보 */
   resize: vertical;
 }
 
 .rewrite-textarea {
-  min-height: 150px;
+  min-height: 180px;
 }
 
 .profile-summary {
   background: var(--canvas-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  min-height: 290px;
-  padding: 16px;
+  min-height: 320px;
+  padding: 24px;
   white-space: pre-wrap;
 }
 
@@ -554,33 +586,36 @@ textarea {
 .output-panel,
 .archive-card,
 .settings-card {
-  margin-top: 16px;
+  margin-top: 24px;
 }
 
 .field-row,
 .choice-grid {
   grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
 }
 
 .generator-actions {
   align-items: end;
   display: grid;
-  gap: 14px;
-  grid-template-columns: minmax(170px, 0.5fr) minmax(230px, 1fr) 170px;
+  gap: 20px;
+  grid-template-columns: minmax(170px, 0.5fr) minmax(230px, 1fr) 180px;
+  margin-top: 8px;
 }
 
 .cost-box,
 .engine-box {
   background: var(--canvas-soft);
   border: 1px solid var(--line);
-  border-radius: var(--radius-md);
-  padding: 12px;
+  border-radius: var(--radius-sm);
+  padding: 16px;
 }
 
 .cost-box span,
 .engine-box span {
   display: block;
   font-size: 13px;
+  margin-bottom: 4px;
 }
 
 .single-choice {
@@ -592,10 +627,10 @@ textarea {
 }
 
 .score-bar {
-  background: var(--canvas-soft);
+  background: var(--line);
   border-radius: 999px;
-  height: 12px;
-  margin-top: 8px;
+  height: 8px;
+  margin-top: 12px;
   overflow: hidden;
 }
 
@@ -603,18 +638,19 @@ textarea {
   background: linear-gradient(90deg, var(--primary), var(--purple), var(--green));
   display: block;
   height: 100%;
-  transition: width 240ms ease;
+  transition: width 400ms ease; /* 부드러운 애니메이션 */
   width: 0;
 }
 
 #essayOutput {
-  min-height: 260px;
+  min-height: 320px;
 }
 
 .auth-page {
   display: none;
-  min-height: 620px;
+  min-height: calc(100vh - 160px);
   place-items: center;
+  padding: 40px 0;
 }
 
 .auth-page.active {
@@ -624,59 +660,71 @@ textarea {
 .auth-card,
 .settings-card {
   margin-inline: auto;
-  width: min(560px, 100%);
+  width: min(480px, 100%); /* 너무 넓지 않게 집중도 향상 */
 }
 
 .choice-card {
   align-items: flex-start;
-  background: var(--canvas-soft);
+  background: var(--surface); /* 폼 안에서는 흰 배경이 깔끔함 */
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
   color: var(--ink);
   display: flex;
-  gap: 12px;
-  padding: 16px;
+  gap: 16px;
+  padding: 20px;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.choice-card:hover {
+  border-color: #c8ced8;
+  background: var(--canvas-soft);
 }
 
 .choice-card input {
   min-height: auto;
   width: auto;
+  margin-top: 4px;
 }
 
 .choice-card small {
   display: block;
   font-weight: 400;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .pricing-wrap {
   margin: 0 auto;
-  max-width: 980px;
+  max-width: 1080px; /* 약간 넓게 */
 }
 
 .pricing-grid {
   grid-template-columns: repeat(3, 1fr);
+  align-items: center; /* 높이 밸런스 */
 }
 
 .pricing-card {
   display: grid;
-  gap: 12px;
-  padding: 24px;
+  gap: 16px;
+  padding: 40px 32px;
 }
 
 .pricing-card.featured {
-  background: #101114;
+  background: var(--ink);
   color: #fff;
-  transform: translateY(-8px);
+  transform: scale(1.05); /* 공중에 띄우는 것보다 스케일을 키워 강조 */
+  box-shadow: var(--shadow-lg);
+  border-color: var(--ink);
+  padding: 48px 32px;
 }
 
 .pricing-card.featured p,
 .pricing-card.featured span {
-  color: rgba(255, 255, 255, 0.72);
+  color: rgba(255, 255, 255, 0.75);
 }
 
 .pricing-card strong {
-  font-size: 34px;
+  font-size: 42px;
   letter-spacing: -0.04em;
 }
 
@@ -686,67 +734,71 @@ textarea {
 }
 
 .current-token {
-  margin-top: 18px;
+  margin-top: 24px;
   text-align: center;
 }
 
 .archive-list {
   display: grid;
-  gap: 14px;
-  margin-top: 18px;
+  gap: 16px;
+  margin-top: 24px;
 }
 
 .archive-item {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 16px;
+  padding: 24px;
 }
 
 .archive-item pre {
   background: var(--canvas-soft);
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
-  max-height: 190px;
+  max-height: 240px;
   overflow: auto;
-  padding: 14px;
+  padding: 16px;
   white-space: pre-wrap;
+  line-height: 1.5;
 }
 
 .archive-item-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 12px;
 }
 
 .site-footer {
-  background: var(--canvas-soft);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  color: var(--ink-soft);
+  background: var(--surface); /* footer를 흰 배경으로 분리 */
+  border: none;
+  border-top: 1px solid var(--line);
+  border-radius: 0;
+  color: var(--muted);
   font-size: 14px;
-  margin-top: 34px;
-  padding: 24px;
+  margin-top: 60px;
+  padding: 40px 0;
 }
 
 .site-footer div:first-child {
   display: grid;
-  gap: 4px;
+  gap: 8px;
 }
 
 .toast {
-  background: #101114;
+  background: var(--ink);
   border-radius: 999px;
-  bottom: 24px;
+  bottom: 32px;
   color: #fff;
+  font-weight: 500;
   left: 50%;
   opacity: 0;
-  padding: 13px 18px;
+  padding: 14px 24px;
   pointer-events: none;
   position: fixed;
+  box-shadow: var(--shadow-md);
   transform: translate(-50%, 16px);
-  transition: 180ms ease;
-  z-index: 20;
+  transition: all 240ms cubic-bezier(0.175, 0.885, 0.32, 1.275); /* 바운스 애니메이션 */
+  z-index: 50;
 }
 
 .toast.show {
@@ -763,7 +815,7 @@ textarea {
   }
 }
 
-@media (max-width: 920px) {
+@media (max-width: 960px) {
   .topbar,
   .hero-section,
   .metrics-row,
@@ -775,6 +827,7 @@ textarea {
   .generator-actions,
   .pricing-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .nav,
@@ -792,6 +845,7 @@ textarea {
 
   .pricing-card.featured {
     transform: none;
+    padding: 40px 32px;
   }
 
   .workspace-title,
@@ -801,20 +855,26 @@ textarea {
   .site-footer {
     align-items: flex-start;
     flex-direction: column;
+    gap: 16px;
   }
 }
 
 @media (max-width: 560px) {
   .app-shell {
-    width: min(100% - 20px, 1200px);
+    width: min(100% - 32px, 1200px);
+    margin-top: 24px;
   }
 
   .hero-section {
-    padding-top: 36px;
+    padding-top: 40px;
+    gap: 48px;
   }
 
   .hero-copy h1 {
-    font-size: 42px;
+    font-size: 36px;
+    word-break: keep-all;
+    line-height: 1.3;
+    letter-spacing: -0.02em;
   }
 
   .preview-grid {
@@ -823,5 +883,9 @@ textarea {
 
   .preview-card.wide {
     grid-column: auto;
+  }
+  
+  .panel {
+    padding: 24px;
   }
 }
